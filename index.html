@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Animated Food Menu</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff6b6b,#ffb347,#6a11cb,#2575fc);
+    background-size:400% 400%;
+    animation:bgMove 12s infinite alternate;
+    position:relative;
+}
+
+@keyframes bgMove{
+    0%{
+        background-position:left;
+    }
+    100%{
+        background-position:right;
+    }
+}
+
+.container{
+    width:430px;
+    padding:35px;
+    border-radius:30px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(15px);
+    text-align:center;
+    box-shadow:0 10px 40px rgba(0,0,0,0.4);
+    animation:float 4s ease-in-out infinite;
+    z-index:2;
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0px);
+    }
+    50%{
+        transform:translateY(-12px);
+    }
+}
+
+h1{
+    color:white;
+    margin-bottom:15px;
+    font-size:34px;
+    text-shadow:0 0 15px rgba(255,255,255,0.9);
+}
+
+.clock{
+    color:white;
+    font-size:20px;
+    margin-bottom:20px;
+    font-weight:bold;
+    letter-spacing:2px;
+}
+
+.menu-box{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+select{
+    padding:15px;
+    border:none;
+    border-radius:15px;
+    font-size:18px;
+    outline:none;
+    transition:0.4s;
+}
+
+select:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 20px cyan;
+}
+
+button{
+    padding:15px;
+    border:none;
+    border-radius:15px;
+    font-size:20px;
+    background:linear-gradient(45deg,#ff416c,#ff4b2b);
+    color:white;
+    cursor:pointer;
+    transition:0.4s;
+    font-weight:bold;
+}
+
+button:hover{
+    transform:scale(1.08);
+    letter-spacing:2px;
+    box-shadow:0 0 25px #fff;
+}
+
+.card{
+    margin-top:25px;
+    padding:25px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.2);
+    color:white;
+    transition:0.5s;
+    animation:slideUp 1s;
+}
+
+.card:hover{
+    transform:translateY(-10px) scale(1.03);
+    box-shadow:0 0 25px rgba(255,255,255,0.8);
+}
+
+.card img{
+    width:160px;
+    margin-top:15px;
+    filter:drop-shadow(0 0 15px white);
+    animation:rotateFood 5s linear infinite;
+}
+
+@keyframes rotateFood{
+    from{
+        transform:rotate(0deg);
+    }
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+.card h2{
+    margin-bottom:10px;
+    font-size:28px;
+}
+
+.card p{
+    font-size:22px;
+    font-weight:bold;
+}
+
+.quote{
+    margin-top:15px;
+    font-size:16px;
+    color:#fff;
+    opacity:0.9;
+    font-style:italic;
+}
+
+@keyframes slideUp{
+    from{
+        opacity:0;
+        transform:translateY(80px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* Bubble Animation */
+
+.bubbles span{
+    position:absolute;
+    bottom:-100px;
+    width:40px;
+    height:40px;
+    background:rgba(255,255,255,0.3);
+    border-radius:50%;
+    animation:animate 15s linear infinite;
+}
+
+.bubbles span:nth-child(1){left:10%; width:20px; height:20px; animation-duration:8s;}
+.bubbles span:nth-child(2){left:20%; width:35px; height:35px; animation-duration:12s;}
+.bubbles span:nth-child(3){left:30%; width:15px; height:15px; animation-duration:7s;}
+.bubbles span:nth-child(4){left:40%; width:50px; height:50px; animation-duration:14s;}
+.bubbles span:nth-child(5){left:50%; width:25px; height:25px; animation-duration:10s;}
+.bubbles span:nth-child(6){left:60%; width:45px; height:45px; animation-duration:13s;}
+.bubbles span:nth-child(7){left:70%; width:18px; height:18px; animation-duration:9s;}
+.bubbles span:nth-child(8){left:80%; width:30px; height:30px; animation-duration:11s;}
+.bubbles span:nth-child(9){left:90%; width:22px; height:22px; animation-duration:8s;}
+.bubbles span:nth-child(10){left:95%; width:55px; height:55px; animation-duration:15s;}
+
+@keyframes animate{
+    0%{
+        transform:translateY(0) scale(0);
+        opacity:0;
+    }
+    50%{
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-1000px) scale(1.5);
+        opacity:0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bubbles">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+<div class="container">
+
+    <h1>🍔 Weekly Food Menu 🍕</h1>
+
+    <div class="clock" id="clock"></div>
+
+    <div class="menu-box">
+
+        <select id="daySelect">
+
+            <option value="">-- Select Day --</option>
+
+            <option value="Sunday">Sunday</option>
+            <option value="Monday">Monday</option>
+            <option value="Tuesday">Tuesday</option>
+            <option value="Wednesday">Wednesday</option>
+            <option value="Thursday">Thursday</option>
+            <option value="Friday">Friday</option>
+            <option value="Saturday">Saturday</option>
+
+        </select>
+
+        <button onclick="showMenu()">
+            Show Menu
+        </button>
+
+    </div>
+
+    <div class="card" id="result">
+
+        <h2>Today's Special 🍽️</h2>
+
+        <p>Select a day to see menu</p>
+
+        <div class="quote">
+            “Good food = Good mood 😋”
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function showMenu(){
+
+    let day = document.getElementById("daySelect").value;
+
+    let result = document.getElementById("result");
+
+    let food;
+    let image;
+    let quote;
+
+    // Sound Effect
+    let audio = new Audio("https://www.soundjay.com/buttons/sounds/button-16.mp3");
+    audio.play();
+
+    switch(day){
+
+        case "Sunday":
+            food = "🍗 Chicken Biryani + Ice Cream 🍨";
+            image = "https://cdn-icons-png.flaticon.com/512/5787/5787016.png";
+            quote = "Sunday is made for Biryani 😍";
+            break;
+
+        case "Monday":
+            food = "🍕 Cheese Pizza + Cool Drink 🥤";
+            image = "https://cdn-icons-png.flaticon.com/512/3132/3132693.png";
+            quote = "Pizza makes everything better 🍕";
+            break;
+
+        case "Tuesday":
+            food = "🍔 Burger + French Fries 🍟";
+            image = "https://cdn-icons-png.flaticon.com/512/3075/3075977.png";
+            quote = "Burger lovers never cry 🍔";
+            break;
+
+        case "Wednesday":
+            food = "🌮 Mexican Taco + Juice 🧃";
+            image = "https://cdn-icons-png.flaticon.com/512/4727/4727440.png";
+            quote = "Tacos are happiness 🌮";
+            break;
+
+        case "Thursday":
+            food = "🍜 Noodles + Momos 🥟";
+            image = "https://cdn-icons-png.flaticon.com/512/2718/2718224.png";
+            quote = "Slurp your stress away 🍜";
+            break;
+
+        case "Friday":
+            food = "🍤 Fried Rice + Shawarma 🌯";
+            image = "https://cdn-icons-png.flaticon.com/512/6978/6978255.png";
+            quote = "Friday tastes amazing 😋";
+            break;
+
+        case "Saturday":
+            food = "🍩 Donuts + Milkshake 🥤";
+            image = "https://cdn-icons-png.flaticon.com/512/2682/2682340.png";
+            quote = "Weekend calories don't count 🍩";
+            break;
+
+        default:
+            food = "❌ Please Select a Day";
+            image = "";
+            quote = "Select a day first";
+    }
+
+    result.innerHTML = `
+    
+        <h2>Today's Special 🍽️</h2>
+
+        <p>${food}</p>
+
+        ${image ? `<img src="${image}">` : ""}
+
+        <div class="quote">${quote}</div>
+    
+    `;
+
+    result.style.animation = "none";
+
+    setTimeout(()=>{
+
+        result.style.animation = "slideUp 0.8s";
+
+    },10);
+
+}
+
+/* LIVE CLOCK */
+
+function updateClock(){
+
+    let now = new Date();
+
+    let time = now.toLocaleTimeString();
+
+    document.getElementById("clock").innerHTML = "⏰ " + time;
+}
+
+setInterval(updateClock,1000);
+
+updateClock();
+
+</script>
+
+</body>
+</html>
